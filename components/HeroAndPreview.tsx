@@ -25,12 +25,11 @@ import {
   formatPersianDecimal,
   toPersianDigits,
 } from '@/data/megalead-data';
-import type { ModalIntent } from './Navbar';
 
 type FilterKey = 'all' | 'contact-page' | 'no-website' | 'high-rating';
 
 interface HeroAndPreviewProps {
-  onOpenModal: (intent: ModalIntent, planName?: string) => void;
+  onOpenInstallModal: () => void;
 }
 
 const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
@@ -40,7 +39,7 @@ const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
   { key: 'high-rating', label: 'امتیاز بالای چهار' },
 ];
 
-export default function HeroAndPreview({ onOpenModal }: HeroAndPreviewProps) {
+export default function HeroAndPreview({ onOpenInstallModal }: HeroAndPreviewProps) {
   const [leads, setLeads] = useState<SampleLead[]>(SAMPLE_LEADS);
   const [notesMap, setNotesMap] = useState<Record<string, string>>(() =>
     Object.fromEntries(SAMPLE_LEADS.map((lead) => [lead.id, lead.defaultNote])),
@@ -171,7 +170,7 @@ export default function HeroAndPreview({ onOpenModal }: HeroAndPreviewProps) {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <button
               type="button"
-              onClick={() => onOpenModal('install')}
+              onClick={onOpenInstallModal}
               className="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#E5BC52] px-6 py-3.5 text-sm font-bold text-zinc-950 transition-colors duration-150 hover:bg-[#D4A738] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 sm:text-base"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
@@ -187,7 +186,7 @@ export default function HeroAndPreview({ onOpenModal }: HeroAndPreviewProps) {
           </div>
 
           <p className="mt-4 text-xs text-zinc-500">
-            شروع با ۳۰۰ ردیف خروجی اکسل رایگان · بدون نیاز به کارت بانکی · پشتیبانی کامل از تمام شهرهای ایران
+            شروع با ۳۰۰ ردیف خروجی اکسل رایگان · بدون نیاز به پرداخت · پشتیبانی کامل از تمام شهرهای ایران
           </p>
         </motion.div>
 

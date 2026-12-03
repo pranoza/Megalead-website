@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { FAQ_ITEMS, PRICING_PLANS } from '@/data/megalead-data';
+import { FAQ_ITEMS, PANEL_URL, PRICING_PLANS } from '@/data/megalead-data';
 import type { ModalIntent } from './Navbar';
 
 interface PricingAndFaqProps {
@@ -136,22 +136,29 @@ export default function PricingAndFaq({ onOpenModal }: PricingAndFaqProps) {
                     </ul>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenModal(
-                        plan.id === 'free' ? 'install' : 'plan',
-                        `${plan.name} (${cycleLabel})`,
-                      )
-                    }
-                    className={`mt-8 w-full cursor-pointer whitespace-nowrap rounded-xl px-5 py-3 text-sm font-bold transition-colors duration-150 ${
-                      isPro
-                        ? 'bg-[#E5BC52] text-zinc-950 hover:bg-[#D4A738]'
-                        : 'border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50'
-                    }`}
-                  >
-                    {plan.ctaLabel}
-                  </button>
+                  {plan.id === 'pro' ? (
+                    <a
+                      href={PANEL_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-8 block w-full whitespace-nowrap rounded-xl bg-[#E5BC52] px-5 py-3 text-center text-sm font-bold text-zinc-950 transition-colors duration-150 hover:bg-[#D4A738]"
+                    >
+                      {plan.ctaLabel}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenModal(
+                          plan.id === 'free' ? 'install' : 'plan',
+                          `${plan.name} (${cycleLabel})`,
+                        )
+                      }
+                      className="mt-8 w-full cursor-pointer whitespace-nowrap rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-bold text-zinc-900 transition-colors duration-150 hover:bg-zinc-50"
+                    >
+                      {plan.ctaLabel}
+                    </button>
+                  )}
                 </div>
               );
             })}

@@ -4,11 +4,12 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { PANEL_URL } from '@/data/megalead-data';
 
 export type ModalIntent = 'install' | 'login' | 'plan';
 
 interface NavbarProps {
-  onOpenModal: (intent: ModalIntent, planName?: string) => void;
+  onOpenInstallModal: () => void;
 }
 
 const NAV_LINKS = [
@@ -18,7 +19,7 @@ const NAV_LINKS = [
   { href: '#faq', label: 'سوالات متداول' },
 ];
 
-export default function Navbar({ onOpenModal }: NavbarProps) {
+export default function Navbar({ onOpenInstallModal }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -56,16 +57,17 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 md:flex">
-          <button
-            type="button"
-            onClick={() => onOpenModal('login')}
-            className="shrink-0 cursor-pointer whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors duration-150 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+          <a
+            href={PANEL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors duration-150 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
           >
             ورود به پنل
-          </button>
+          </a>
           <button
             type="button"
-            onClick={() => onOpenModal('install')}
+            onClick={onOpenInstallModal}
             className="shrink-0 cursor-pointer whitespace-nowrap rounded-lg bg-zinc-950 px-5 py-2 text-sm font-semibold text-[#F0C85A] transition-colors duration-150 hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
           >
             شروع رایگان
@@ -105,23 +107,22 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
               ))}
             </nav>
             <div className="mt-4 flex flex-col gap-2.5 border-t border-zinc-100 pt-4">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenModal('login');
-                }}
-                className="w-full cursor-pointer rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+              <a
+                href={PANEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-center text-sm font-medium text-zinc-700 hover:bg-zinc-50"
               >
                 ورود به پنل
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenModal('install');
+                  onOpenInstallModal();
                 }}
-                className="w-full cursor-pointer rounded-lg bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-[#F0C85A] hover:bg-zinc-800"
+                className="w-full cursor-pointer rounded-lg bg-zinc-950 px-4 py-2.5 text-center text-sm font-semibold text-[#F0C85A] hover:bg-zinc-800"
               >
                 شروع رایگان
               </button>

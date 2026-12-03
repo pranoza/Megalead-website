@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
+import { PANEL_URL } from '@/data/megalead-data';
 import type { ModalIntent } from './Navbar';
 
 interface CtaAndFooterProps {
@@ -17,7 +18,7 @@ export default function CtaAndFooter({ onOpenModal }: CtaAndFooterProps) {
             نخستین فهرست مشتریان آماده تماس را همین امروز بسازید
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-300 sm:text-base">
-            افزونه مگالید را روی مرورگر کروم نصب کنید و بدون نیاز به کارت بانکی، ۳۰۰ ردیف خروجی اکسل رایگان از کسب‌وکارهای شهر و صنف هدف خود دریافت نمایید.
+            افزونه مگالید را روی مرورگر کروم نصب کنید و بدون نیاز به پرداخت، ۳۰۰ ردیف خروجی اکسل رایگان از کسب‌وکارهای شهر و صنف هدف خود دریافت نمایید.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -29,13 +30,14 @@ export default function CtaAndFooter({ onOpenModal }: CtaAndFooterProps) {
               <span>شروع رایگان با ۳۰۰ ردیف هدیه</span>
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              onClick={() => onOpenModal('login')}
-              className="inline-flex cursor-pointer items-center whitespace-nowrap rounded-xl border border-zinc-700 bg-zinc-900 px-6 py-3.5 text-sm font-semibold text-zinc-100 transition-colors duration-150 hover:bg-zinc-800 sm:text-base"
+            <a
+              href={PANEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center whitespace-nowrap rounded-xl border border-zinc-700 bg-zinc-900 px-6 py-3.5 text-sm font-semibold text-zinc-100 transition-colors duration-150 hover:bg-zinc-800 sm:text-base"
             >
               ورود به پنل ابری مگالید
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -104,13 +106,14 @@ export default function CtaAndFooter({ onOpenModal }: CtaAndFooterProps) {
                   </button>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal('login')}
-                    className="cursor-pointer text-zinc-400 transition-colors hover:text-[#F0C85A]"
+                  <a
+                    href={PANEL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-zinc-400 transition-colors hover:text-[#F0C85A]"
                   >
                     ورود به پنل ابری مگالید
-                  </button>
+                  </a>
                 </li>
                 <li>
                   <button

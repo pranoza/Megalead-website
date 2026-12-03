@@ -30,9 +30,9 @@ export default function MegaleadLanding() {
 
   return (
     <div className="min-h-screen bg-white text-zinc-900">
-      <Navbar onOpenModal={handleOpenModal} />
+      <Navbar onOpenInstallModal={() => handleOpenModal('install')} />
       <main>
-        <HeroAndPreview onOpenModal={handleOpenModal} />
+        <HeroAndPreview onOpenInstallModal={() => handleOpenModal('install')} />
         <TrustAndComparison />
         <FeaturesAndSteps />
         <AudienceTabs />
