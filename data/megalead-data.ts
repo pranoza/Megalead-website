@@ -1,5 +1,5 @@
 export const PANEL_URL = 'https://my.megalead.ir';
-export const EXTENSION_DOWNLOAD_URL = 'https://my.megalead.ir/download/extention';
+export const EXTENSION_DOWNLOAD_URL = 'https://my.megalead.ir/download/extension';
 
 export type FollowUpStatus =
   | 'تماس گرفته نشده'
