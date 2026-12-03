@@ -1,0 +1,6 @@
+{
+  "name": "مگالید — از نقشه تا مشتری",
+  "description": "استخراج هوشمند، پاکسازی و امتیازدهی اطلاعات کسب‌وکارها از گوگل مپ همراه با پنل ابری و خروجی آماده اکسل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
