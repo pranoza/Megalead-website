@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Vazirmatn } from 'next/font/google';
+import { JetBrains_Mono, Plus_Jakarta_Sans, Vazirmatn } from 'next/font/google';
+import SiteShell from '@/components/SiteShell';
 import { getSiteUrl } from '@/lib/seo';
 import './globals.css';
 
@@ -10,30 +11,31 @@ const vazirmatn = Vazirmatn({
   variable: '--font-vazirmatn',
 });
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-jakarta',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
+});
+
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'مگالید | استخراج اطلاعات از گوگل مپ و ساخت بانک مشاغل با خروجی اکسل',
+  title: 'مگالید | استخراج شماره و اطلاعات مشاغل از گوگل مپ',
   description:
-    'افزونه استخراج شماره و اطلاعات از گوگل مپ با خروجی اکسل و پنل ابری مگالید؛ ساخت بانک اطلاعات مشاغل، یافتن ایمیل و صفحه تماس با ۳۰۰ ردیف رایگان برای شروع.',
-  keywords: [
-    'استخراج اطلاعات از گوگل مپ',
-    'افزونه استخراج شماره از گوگل مپ',
-    'خروجی اکسل از گوگل مپ',
-    'بانک اطلاعات مشاغل',
-    'تبدیل گوگل مپ به اکسل',
-    'پیدا کردن مشتری برای طراحی سایت',
-    'استخراج اطلاعات کسب و کارها',
-    'مگالید',
-  ],
-  alternates: {
-    canonical: '/',
-  },
+    'افزونه کروم و پنل ابری مگالید برای جمع‌آوری شماره تماس، ایمیل و اطلاعات کسب‌وکارها از گوگل مپ و دریافت فایل اکسل مرتب و آماده تماس.',
   icons: {
-    icon: '/assets/icon-megalead.png',
-    shortcut: '/assets/icon-megalead.png',
-    apple: '/assets/icon-megalead.png',
+    icon: '/assets/icon-megalead.png?v=2',
+    shortcut: '/assets/icon-megalead.png?v=2',
+    apple: '/assets/icon-megalead.png?v=2',
   },
   robots: {
     index: true,
@@ -47,30 +49,43 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'مگالید | استخراج اطلاعات از گوگل مپ و ساخت بانک مشاغل با خروجی اکسل',
+    title: 'مگالید | استخراج شماره و اطلاعات مشاغل از گوگل مپ',
     description:
-      'افزونه کروم و پنل ابری مگالید برای استخراج خودکار شماره تماس، ایمیل، شبکه‌های اجتماعی و صفحه تماس کسب‌وکارها از گوگل مپ همراه با خروجی اکسل.',
+      'افزونه کروم و پنل ابری مگالید برای جمع‌آوری شماره تماس، ایمیل و اطلاعات کسب‌وکارها از گوگل مپ و دریافت فایل اکسل مرتب و آماده تماس.',
     url: siteUrl,
     siteName: 'مگالید',
     type: 'website',
     locale: 'fa_IR',
+    images: [
+      {
+        url: `${siteUrl}/assets/icon-megalead.png`,
+        width: 500,
+        height: 500,
+        alt: 'لوگوی مگالید',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'مگالید | استخراج اطلاعات از گوگل مپ و خروجی اکسل آماده تماس',
+    title: 'مگالید | استخراج شماره و اطلاعات مشاغل از گوگل مپ',
     description:
-      'ساخت بانک اطلاعات مشاغل و تبدیل گوگل مپ به فهرست مشتریان آماده فروش با ۳۰۰ ردیف رایگان.',
+      'جمع‌آوری اطلاعات مشاغل و شماره تماس از گوگل مپ، بررسی سایت رسمی و دریافت خروجی اکسل فارسی در پنل مگالید.',
+    images: [`${siteUrl}/assets/icon-megalead.png`],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fa" dir="rtl" className={vazirmatn.className}>
+    <html
+      lang="fa"
+      dir="rtl"
+      className={`${vazirmatn.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${vazirmatn.className}`}
+    >
       <body
         suppressHydrationWarning
-        className="bg-white text-zinc-900 antialiased selection:bg-amber-100 selection:text-zinc-950"
+        className="bg-white text-slate-900 antialiased selection:bg-[#18c4a0]/20 selection:text-slate-950"
       >
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

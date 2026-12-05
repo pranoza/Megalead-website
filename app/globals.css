@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@theme inline {
+  --font-sans: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+  --font-en: var(--font-jakarta), var(--font-vazirmatn), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -12,6 +18,10 @@
     color: #0f172a;
     overflow-x: hidden;
   }
+}
+
+.font-en {
+  font-family: var(--font-en);
 }
 
 .tabular-nums {
